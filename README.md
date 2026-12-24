@@ -34,6 +34,32 @@ a Jekyll blog hosted on GitHub Pages.
 Set `published: false` in the front matter, or keep the file in `_drafts/`, to
 hold a post back.
 
+## Project map
+
+`/project-map/` is a clickable map of a project: phases, work packages, tasks and
+what waits on what. It ships with an example project. To use your own:
+
+1. Edit `_data/project-map.json`.
+2. Rebuild the page (Python 3.9+, nothing to install):
+
+   ```bash
+   python3 scripts/build-project-map.py
+   ```
+
+3. Commit the data file and `project-map/index.html`.
+
+| Field | Values |
+| --- | --- |
+| Task `status` | `todo`, `doing`, `blocked`, `done` |
+| Task `priority` | `high`, `medium`, `low` |
+| Task `due` | `YYYY-MM-DD` |
+| Task `needs` | Optional list of task ids that must finish first. Draws the arrows |
+| Task `notes` | Optional text for the task panel |
+| Package `kind` | Optional: `work` (default), `external`, `milestone` |
+
+The page and its data are public once merged, so leave out names and details you
+would not publish. The page is not in the menu or the sitemap.
+
 ## Previewing locally
 
 ```bash
@@ -63,6 +89,9 @@ so `url` is `https://artificial-cybersecurity.github.io` and `baseurl` stays emp
 | `index.html` | Home page (hero + 5 most recent posts) |
 | `blog.html` | Full post index at `/blog/` |
 | `tags.html` | Posts grouped by tag at `/tags/` |
+| `_data/project-map.json` | Tasks shown on the project map |
+| `project-map/index.html` | Project map at `/project-map/` (generated) |
+| `scripts/build-project-map.py` | Builds the project map from its data |
 | `about.md` | About page at `/about/` |
 
 ## Customising

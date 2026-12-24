@@ -1,0 +1,45 @@
+{
+  "title": "Roll out single sign-on",
+  "summary": "Example project. Every box is a work package, every chip is a task, and arrows show which package waits on which.",
+  "phases": [
+    { "id": "PH1", "name": "Prepare" },
+    { "id": "PH2", "name": "Build" },
+    { "id": "PH3", "name": "Pilot" },
+    { "id": "PH4", "name": "Launch" }
+  ],
+  "packages": [
+    { "id": "A", "phase": "PH1", "name": "Scope and inventory" },
+    { "id": "B", "phase": "PH1", "name": "Vendor contract", "kind": "external" },
+    { "id": "C", "phase": "PH2", "name": "Identity platform" },
+    { "id": "D", "phase": "PH2", "name": "App connections" },
+    { "id": "E", "phase": "PH2", "name": "Guides and support" },
+    { "id": "F", "phase": "PH3", "name": "Pilot group" },
+    { "id": "G", "phase": "PH3", "name": "Go or no-go", "kind": "milestone" },
+    { "id": "H", "phase": "PH4", "name": "Company rollout" },
+    { "id": "I", "phase": "PH4", "name": "Close out" }
+  ],
+  "tasks": [
+    { "id": "T1", "package": "A", "title": "List every app that needs a sign-in", "owner": "IT", "due": "2026-11-20", "status": "done", "priority": "high" },
+    { "id": "T2", "package": "A", "title": "Name an owner for each app", "owner": "Project lead", "due": "2026-11-27", "status": "done", "priority": "medium", "needs": ["T1"] },
+    { "id": "T3", "package": "A", "title": "Agree which apps are in the first wave", "owner": "Project lead", "due": "2026-12-04", "status": "done", "priority": "high", "needs": ["T2"] },
+    { "id": "T4", "package": "B", "title": "Sign the licence agreement", "owner": "Vendor", "due": "2026-12-11", "status": "done", "priority": "high" },
+    { "id": "T5", "package": "B", "title": "Enable the user sync add-on", "owner": "Vendor", "due": "2026-12-18", "status": "doing", "priority": "high", "needs": ["T4"], "notes": "Ordered with the licence. The vendor has to switch it on." },
+    { "id": "T6", "package": "C", "title": "Set up the production tenant", "owner": "IT", "due": "2026-12-16", "status": "done", "priority": "high", "needs": ["T4"] },
+    { "id": "T7", "package": "C", "title": "Sync users from the HR system", "owner": "IT", "due": "2027-01-08", "status": "blocked", "priority": "high", "needs": ["T5", "T6"], "notes": "Cannot start until the sync add-on is enabled." },
+    { "id": "T8", "package": "C", "title": "Write the multi-factor policy", "owner": "Security", "due": "2027-01-06", "status": "doing", "priority": "high", "needs": ["T6"] },
+    { "id": "T9", "package": "C", "title": "Test the emergency admin accounts", "owner": "Security", "due": "2027-01-13", "status": "todo", "priority": "medium", "needs": ["T8"] },
+    { "id": "T10", "package": "D", "title": "Connect email and calendar", "owner": "IT", "due": "2027-01-12", "status": "doing", "priority": "high", "needs": ["T3", "T6"] },
+    { "id": "T11", "package": "D", "title": "Connect the finance system", "owner": "IT", "due": "2027-01-19", "status": "todo", "priority": "medium", "needs": ["T3", "T6"] },
+    { "id": "T12", "package": "D", "title": "Send sign-in logs to monitoring", "owner": "Security", "due": "2027-01-20", "status": "todo", "priority": "medium", "needs": ["T6"] },
+    { "id": "T13", "package": "E", "title": "Write the first sign-in guide", "owner": "Support", "due": "2027-01-15", "status": "doing", "priority": "medium", "needs": ["T3"] },
+    { "id": "T14", "package": "E", "title": "Train the support desk", "owner": "Support", "due": "2027-01-22", "status": "todo", "priority": "medium", "needs": ["T13"] },
+    { "id": "T15", "package": "F", "title": "Pick 20 pilot users", "owner": "Project lead", "due": "2027-01-15", "status": "todo", "priority": "medium", "needs": ["T3"] },
+    { "id": "T16", "package": "F", "title": "Move the pilot group over", "owner": "IT", "due": "2027-01-26", "status": "todo", "priority": "high", "needs": ["T7", "T9", "T10", "T14", "T15"] },
+    { "id": "T17", "package": "F", "title": "Collect and fix pilot issues", "owner": "Support", "due": "2027-02-09", "status": "todo", "priority": "high", "needs": ["T16"] },
+    { "id": "T18", "package": "G", "title": "Decide whether to launch", "owner": "Project lead", "due": "2027-02-12", "status": "todo", "priority": "high", "needs": ["T11", "T12", "T17"] },
+    { "id": "T19", "package": "H", "title": "Announce the change", "owner": "Project lead", "due": "2027-02-16", "status": "todo", "priority": "medium", "needs": ["T18"] },
+    { "id": "T20", "package": "H", "title": "Move each department over", "owner": "IT", "due": "2027-03-05", "status": "todo", "priority": "high", "needs": ["T18", "T19"] },
+    { "id": "T21", "package": "I", "title": "Turn off the old passwords", "owner": "Security", "due": "2027-03-12", "status": "todo", "priority": "high", "needs": ["T20"] },
+    { "id": "T22", "package": "I", "title": "Hand over to daily operations", "owner": "Project lead", "due": "2027-03-19", "status": "todo", "priority": "low", "needs": ["T21"] }
+  ]
+}
